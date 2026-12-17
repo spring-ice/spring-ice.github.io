@@ -42,8 +42,8 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpringIce · 春冰</title>
-<meta name="description" content="SpringIce · 春冰 · Building in Rust · Cloudflare · Open Source">
+<title>SpringIce · 春天的冰</title>
+<meta name="description" content="SpringIce · 春天的冰 · Building in Rust · Cloudflare · Open Source">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
 main{max-width:860px;margin:0 auto;padding:56px 20px 40px}
@@ -67,7 +67,8 @@ footer{text-align:center;color:#8b949e;margin-top:48px;font-size:.95rem}
 <header>
 <img class="avatar" src="https://github.com/spring-ice.png" width="120" height="120" alt="SpringIce">
 <h1>SpringIce</h1>
-<p class="tagline">春冰 · Building in Rust · Cloudflare · Open Source</p>
+<p class="tagline"><strong>春天的冰</strong><br>
+Building in Rust · Cloudflare · Open Source</p>
 </header>
 <section>
 <h2>关于我</h2>
