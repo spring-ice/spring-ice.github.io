@@ -64,6 +64,8 @@ def activity_items():
         if not date or not full:
             continue
         short = full.rsplit("/", 1)[-1]
+        if short in EXCLUDED:
+            continue
         url = f"https://github.com/{full}"
         payload = event.get("payload") or {}
         kind = event.get("type")
@@ -92,7 +94,7 @@ def activity_items():
             f'data-zh="{html.escape(zh, quote=True)}" data-en="{html.escape(en, quote=True)}">'
             f"{html.escape(zh)}</a></li>"
         )
-        if len(items) >= 6:
+        if len(items) >= 5:
             break
     if not items:
         try:
@@ -257,14 +259,14 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 <img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
 <h1>SpringIce</h1>
 <p class="tagline"><span data-zh="春天的冰" data-en="Ice in Spring">春天的冰</span> · Building in Rust · Cloudflare · Open Source</p>
-<p class="intro" data-zh="写小工具的人。博客、图床、主页全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools. Blog, image hosting and homepage all run on GitHub — zero servers, fast in China.">写小工具的人。把自己的服务全部搬到 GitHub 上托管：博客、图床、主页、优选 IP 脚本，零服务器，国内秒开。</p>
+<p class="intro" data-zh="写小工具的人。博客、图床、优选 IP 脚本全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools. Blog, image hosting and preferred-IP scripts all run on GitHub — zero servers, fast in China.">写小工具的人。博客、图床、优选 IP 脚本全托管在 GitHub，零服务器，国内秒开。</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
 <a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
 </div>
 <div class="stats">
 <div class="stat"><b>__CONTRIB_TOTAL__</b><span data-zh="近一年贡献" data-en="Contributions (1y)">近一年贡献</span></div>
-<div class="stat"><b>__REPO_COUNT__</b><span data-zh="公开仓库" data-en="Public repos">公开仓库</span></div>
+<div class="stat"><b>3</b><span data-zh="开源项目" data-en="Open-source projects">开源项目</span></div>
 <div class="stat"><b>__SINCE_YEAR__</b><span data-zh="加入 GitHub" data-en="On GitHub since">加入 GitHub</span></div>
 </div>
 <div class="badges" style="justify-content:center;margin-top:26px">
@@ -279,9 +281,9 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 <section>
 <h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
 <div class="cards">
-<a class="card" href="https://blog.springice.cc"><h3 data-zh="春天的冰 · 博客" data-en="Ice in Spring · Blog">春天的冰 · 博客</h3><p data-zh="自研博客与图床，GitHub 托管，优选 IP 加速，国内秒开" data-en="Self-built blog and image hosting on GitHub, accelerated for fast access in China">自研博客与图床，GitHub 托管，优选 IP 加速，国内秒开</p></a>
+<a class="card" href="https://blog.springice.cc"><h3 data-zh="春天的冰 · 博客" data-en="Ice in Spring · Blog">春天的冰 · 博客</h3><p data-zh="自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开" data-en="Self-built engine and console on GitHub, live in about 20 seconds, fast in China">自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开</p></a>
 <a class="card" href="https://github.com/spring-ice/cf2dns-actions"><h3>cf2dns-actions</h3><p data-zh="Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析" data-en="Picks the fastest Cloudflare IPs and syncs them to DNSPod carrier lines every 15 minutes">Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析</p></a>
-<a class="card" href="https://github.com/spring-ice/springice-blog"><h3>springice-blog</h3><p data-zh="自研博客引擎与 console 后台，零依赖构建，发布约 20 秒上线" data-en="Self-built blog engine and console, zero-dependency builds, live in about 20 seconds">自研博客引擎与 console 后台，零依赖构建，发布约 20 秒上线</p></a>
+<a class="card" href="https://github.com/spring-ice/springice-images"><h3 data-zh="图床 · img.springice.cc" data-en="Image hosting · img.springice.cc">图床 · img.springice.cc</h3><p data-zh="独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开" data-en="Separate image repo with long cache and preferred-IP acceleration">独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开</p></a>
 </div>
 </section>
 <section>
