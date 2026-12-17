@@ -167,6 +167,17 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <title>SpringIce · 春天的冰</title>
 <meta name="description" content="SpringIce · 春天的冰 · Building in Rust · Cloudflare · Open Source">
+<link rel="canonical" href="https://springice.cc/">
+<link rel="icon" href="/avatar.webp" type="image/webp">
+<link rel="preload" as="image" href="/avatar.webp" fetchpriority="high">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpringIce · 春天的冰">
+<meta property="og:description" content="Building in Rust · Cloudflare · Open Source">
+<meta property="og:url" content="https://springice.cc/">
+<meta property="og:image" content="https://springice.cc/avatar.webp">
+<meta name="twitter:card" content="summary">
 <script>
 (function(){try{var t=localStorage.getItem('springice-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
@@ -225,6 +236,8 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:560px){h1{font-size:2.5rem}.hero{padding:48px 0 20px}.stats{gap:22px}}
 @media(prefers-reduced-motion:reduce){.hero,section{animation:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--glow)}
 </style>
 </head>
 <body>
@@ -241,10 +254,10 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 </span>
 </nav>
 <header class="hero">
-<img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce">
+<img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
 <h1>SpringIce</h1>
 <p class="tagline"><span data-zh="春天的冰" data-en="Ice in Spring">春天的冰</span> · Building in Rust · Cloudflare · Open Source</p>
-<p class="intro" data-zh="写小工具的人。把自己的服务全部搬到 GitHub 上托管：博客、图床、主页、优选 IP 脚本，零服务器，国内秒开。" data-en="I build small tools, and host all my own services on GitHub: blog, image hosting, homepage and preferred-IP scripts. Zero servers, fast in China.">写小工具的人。把自己的服务全部搬到 GitHub 上托管：博客、图床、主页、优选 IP 脚本，零服务器，国内秒开。</p>
+<p class="intro" data-zh="写小工具的人。博客、图床、主页全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools. Blog, image hosting and homepage all run on GitHub — zero servers, fast in China.">写小工具的人。把自己的服务全部搬到 GitHub 上托管：博客、图床、主页、优选 IP 脚本，零服务器，国内秒开。</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
 <a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
@@ -252,13 +265,9 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 <div class="stats">
 <div class="stat"><b>__CONTRIB_TOTAL__</b><span data-zh="近一年贡献" data-en="Contributions (1y)">近一年贡献</span></div>
 <div class="stat"><b>__REPO_COUNT__</b><span data-zh="公开仓库" data-en="Public repos">公开仓库</span></div>
-<div class="stat"><b>__TOP_LANGS__</b><span data-zh="主要语言" data-en="Top languages">主要语言</span></div>
 <div class="stat"><b>__SINCE_YEAR__</b><span data-zh="加入 GitHub" data-en="On GitHub since">加入 GitHub</span></div>
 </div>
-</header>
-<section>
-<h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
-<div class="badges">
+<div class="badges" style="justify-content:center;margin-top:26px">
 <span class="badge"><i style="background:#dea584"></i>Rust</span>
 <span class="badge"><i style="background:#f38020"></i>Cloudflare</span>
 <span class="badge"><i style="background:#fcc624"></i>Linux</span>
@@ -266,14 +275,13 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 <span class="badge"><i style="background:#f05032"></i>Git</span>
 <span class="badge"><i style="background:#3572A5"></i>Python</span>
 </div>
-</section>
+</header>
 <section>
 <h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
 <div class="cards">
 <a class="card" href="https://blog.springice.cc"><h3 data-zh="春天的冰 · 博客" data-en="Ice in Spring · Blog">春天的冰 · 博客</h3><p data-zh="自研博客与图床，GitHub 托管，优选 IP 加速，国内秒开" data-en="Self-built blog and image hosting on GitHub, accelerated for fast access in China">自研博客与图床，GitHub 托管，优选 IP 加速，国内秒开</p></a>
 <a class="card" href="https://github.com/spring-ice/cf2dns-actions"><h3>cf2dns-actions</h3><p data-zh="Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析" data-en="Picks the fastest Cloudflare IPs and syncs them to DNSPod carrier lines every 15 minutes">Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析</p></a>
-<a class="card" href="https://springice.cc"><h3>springice.cc</h3><p data-zh="个人主页，GitHub Pages 托管 + Cloudflare for SaaS + 优选 IP 加速，内容与 GitHub 主页自动同步" data-en="This homepage: GitHub Pages + Cloudflare for SaaS + preferred-IP acceleration, auto-synced with my GitHub profile">个人主页，GitHub Pages 托管 + Cloudflare for SaaS + 优选 IP 加速，内容与 GitHub 主页自动同步</p></a>
-<div class="card"><h3 data-zh="Cloudflare 工具集" data-en="Cloudflare Tools">Cloudflare 工具集</h3><p data-zh="订阅转换、占位页、边缘工具，跑在 Workers 免费档上" data-en="Subscription converter, placeholder pages and edge tools on the Workers free tier">订阅转换、占位页、边缘工具，跑在 Workers 免费档上</p></div>
+<a class="card" href="https://github.com/spring-ice/springice-blog"><h3>springice-blog</h3><p data-zh="自研博客引擎与 console 后台，零依赖构建，发布约 20 秒上线" data-en="Self-built blog engine and console, zero-dependency builds, live in about 20 seconds">自研博客引擎与 console 后台，零依赖构建，发布约 20 秒上线</p></a>
 </div>
 </section>
 <section>
@@ -289,13 +297,7 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 __ACTIVITY_ITEMS__
 </ul>
 </section>
-<section>
-<h2 data-zh="全部仓库" data-en="Repositories">全部仓库</h2>
-<ul class="repos">
-__REPO_ITEMS__
-</ul>
-</section>
-<footer><strong>SpringIce</strong> · <a href="https://blog.springice.cc" data-zh="博客" data-en="Blog">博客</a> · <a href="https://github.com/spring-ice">GitHub</a> · <a href="https://springice.cc">springice.cc</a></footer>
+<footer>© 2026 <strong>SpringIce</strong> · <a href="https://blog.springice.cc" data-zh="博客" data-en="Blog">博客</a> · <a href="https://github.com/spring-ice">GitHub</a></footer>
 </div>
 <script>
 (function(){
