@@ -160,11 +160,31 @@ __REPO_ITEMS__
 """
 
 
+def sync_avatar():
+    try:
+        import io
+
+        from PIL import Image
+
+        req = urllib.request.Request(
+            "https://github.com/spring-ice.png?size=240",
+            headers={"User-Agent": "spring-ice-sync"},
+        )
+        data = urllib.request.urlopen(req, timeout=30).read()
+        img = Image.open(io.BytesIO(data)).convert("RGBA").resize((240, 240))
+        img.save(INDEX.parent / "avatar.webp", "WEBP", quality=85)
+        print("updated avatar.webp")
+    except Exception as e:
+        print(f"avatar sync failed, keeping existing avatar.webp: {e}")
+
+
 def main():
     repos = fetch_repos()
     html_text = TEMPLATE.replace("__REPO_ITEMS__", repo_items(repos)).replace("__ACTIVITY_ITEMS__", activity_items())
     INDEX.write_text(html_text, encoding="utf-8")
     print(f"wrote {INDEX} with {len(repos)} repos")
+
+    sync_avatar()
 
 
 if __name__ == "__main__":
