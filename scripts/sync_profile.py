@@ -54,6 +54,7 @@ def activity_items():
         print(f"event fetch failed: {exc}")
         events = []
     items = []
+    seen = set()
     for event in events if isinstance(events, list) else []:
         date = str(event.get("created_at", ""))[:10]
         full = (event.get("repo") or {}).get("name", "")
@@ -64,9 +65,8 @@ def activity_items():
         payload = event.get("payload") or {}
         kind = event.get("type")
         if kind == "PushEvent":
-            count = payload.get("size", len(payload.get("commits") or []))
-            zh = f"{date} · 推送到 {short}（{count} 个 commit）"
-            en = f"{date} · Pushed to {short} ({count} commits)"
+            zh = f"{date} · 推送到 {short}"
+            en = f"{date} · Pushed to {short}"
         elif kind == "CreateEvent" and payload.get("ref_type") == "repository":
             zh = f"{date} · 创建仓库 {short}"
             en = f"{date} · Created repository {short}"
@@ -81,12 +81,15 @@ def activity_items():
             url = release.get("html_url") or url
         else:
             continue
+        if zh in seen:
+            continue
+        seen.add(zh)
         items.append(
             f'<li><a href="{html.escape(url, quote=True)}" '
             f'data-zh="{html.escape(zh, quote=True)}" data-en="{html.escape(en, quote=True)}">'
             f"{html.escape(zh)}</a></li>"
         )
-        if len(items) >= 8:
+        if len(items) >= 6:
             break
     if not items:
         try:
