@@ -37,6 +37,60 @@ def repo_items(repos):
     return "\n".join(items) or '<li><p>暂无仓库</p></li>'
 
 
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "springice-sync"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+def activity_items():
+    try:
+        events = fetch_json(f"https://api.github.com/users/{USER}/events/public?per_page=30")
+    except Exception as exc:
+        print(f"event fetch failed: {exc}")
+        events = []
+    items = []
+    for event in events if isinstance(events, list) else []:
+        date = str(event.get("created_at", ""))[:10]
+        full = (event.get("repo") or {}).get("name", "")
+        if not date or not full:
+            continue
+        short = full.rsplit("/", 1)[-1]
+        url = f"https://github.com/{full}"
+        payload = event.get("payload") or {}
+        kind = event.get("type")
+        if kind == "PushEvent":
+            count = payload.get("size", len(payload.get("commits") or []))
+            text = f"{date} · 推送到 {short}（{count} 个 commit）"
+        elif kind == "CreateEvent" and payload.get("ref_type") == "repository":
+            text = f"{date} · 创建仓库 {short}"
+        elif kind == "CreateEvent" and payload.get("ref_type") == "branch":
+            text = f"{date} · 在 {short} 创建分支 {payload.get('ref', '')}"
+        elif kind == "ReleaseEvent":
+            release = payload.get("release") or {}
+            text = f"{date} · 发布 {short} {release.get('tag_name', '')}".strip()
+            url = release.get("html_url") or url
+        else:
+            continue
+        items.append(f'<li><a href="{html.escape(url, quote=True)}">{html.escape(text)}</a></li>')
+        if len(items) >= 8:
+            break
+    if not items:
+        try:
+            repos = fetch_json(f"https://api.github.com/users/{USER}/repos?per_page=100&sort=updated")
+        except Exception:
+            repos = []
+        recent = sorted((r for r in repos if isinstance(r, dict) and r.get("pushed_at")), key=lambda r: r["pushed_at"], reverse=True) if isinstance(repos, list) else []
+        for repo in recent[:8]:
+            date = str(repo["pushed_at"])[:10]
+            text = f"{date} · 推送到 {repo.get('name', '')}"
+            items.append(f'<li><a href="{html.escape(repo.get("html_url") or "#", quote=True)}">{html.escape(text)}</a></li>')
+    return "\n".join(items) or "<li><p>暂无最近动态</p></li>"
+
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -72,8 +126,8 @@ Building in Rust · Cloudflare · Open Source</p>
 </header>
 <section>
 <h2>关于我</h2>
-<p>我做小而锋利的工具：Rust 程序、Cloudflare Workers 和自托管服务，追求快、隐私、自己掌控。I build small, sharp tools — Rust programs, Cloudflare Workers, and self-hosted services that stay fast and under my own control.</p>
-<p>🦀 Rust：性能关键的小工具 · ☁️ Cloudflare：Workers / DNS / 边缘路由 / 优选 IP · 🐧 Linux：服务器、Docker、自动化</p>
+<p>写小工具的人。最近在用 Rust 和 Cloudflare，把自己的服务全部搬到 GitHub 上托管。</p>
+<p>Rust 小工具 · Cloudflare Workers 与 DNS · Linux、Docker、自动化</p>
 </section>
 <section>
 <h2>技术栈</h2>
@@ -86,6 +140,12 @@ Building in Rust · Cloudflare · Open Source</p>
 <a class="card" href="https://springice.cc"><h3>springice.cc</h3><p>个人主页，GitHub Pages 托管 + Cloudflare for SaaS + 优选 IP 加速，内容与 GitHub 主页自动同步</p></a>
 <div class="card"><h3>Cloudflare 工具集</h3><p>订阅转换、占位页、边缘工具，跑在 Workers 免费档上</p></div>
 </div>
+</section>
+<section>
+<h2>最近动态</h2>
+<ul class="repos">
+__ACTIVITY_ITEMS__
+</ul>
 </section>
 <section>
 <h2>全部仓库</h2>
@@ -102,7 +162,8 @@ __REPO_ITEMS__
 
 def main():
     repos = fetch_repos()
-    INDEX.write_text(TEMPLATE.replace("__REPO_ITEMS__", repo_items(repos)), encoding="utf-8")
+    html_text = TEMPLATE.replace("__REPO_ITEMS__", repo_items(repos)).replace("__ACTIVITY_ITEMS__", activity_items())
+    INDEX.write_text(html_text, encoding="utf-8")
     print(f"wrote {INDEX} with {len(repos)} repos")
 
 
