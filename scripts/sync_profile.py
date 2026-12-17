@@ -72,8 +72,8 @@ Building in Rust · Cloudflare · Open Source</p>
 </header>
 <section>
 <h2>关于我</h2>
-<p>我做小而锋利的工具：Rust 程序、Cloudflare Workers 和自托管服务，追求快、隐私、自己掌控。I build small, sharp tools — Rust programs, Cloudflare Workers, and self-hosted services that stay fast, private, and under my own control.</p>
-<p>🦀 Rust：性能关键的小工具 · ☁️ Cloudflare：Workers / DNS / 边缘路由 / 优选 IP · 🐧 Linux：服务器、Docker、自动化 · 🔒 隐私优先：无追踪、无噪音</p>
+<p>我做小而锋利的工具：Rust 程序、Cloudflare Workers 和自托管服务，追求快、隐私、自己掌控。I build small, sharp tools — Rust programs, Cloudflare Workers, and self-hosted services that stay fast and under my own control.</p>
+<p>🦀 Rust：性能关键的小工具 · ☁️ Cloudflare：Workers / DNS / 边缘路由 / 优选 IP · 🐧 Linux：服务器、Docker、自动化</p>
 </section>
 <section>
 <h2>技术栈</h2>
