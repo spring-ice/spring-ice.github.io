@@ -161,6 +161,66 @@ def fetch_stats(repos):
     return stats
 
 
+
+CURATED = {
+    "springice-blog": ("springice-blog · 春天的冰", "springice-blog · Ice in Spring",
+        "自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开",
+        "Self-built engine and console on GitHub, live in about 20 seconds, fast in China"),
+    "cf2dns-actions": ("cf2dns-actions", "cf2dns-actions",
+        "Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析",
+        "Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes"),
+    "springice-images": ("图床 · img.springice.cc", "Image hosting · img.springice.cc",
+        "独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开",
+        "Separate image repo with long cache and preferred-IP acceleration"),
+}
+FALLBACK_FEATURED = ["springice-blog", "cf2dns-actions", "springice-images"]
+
+
+def fetch_pinned():
+    """Pinned repos via GraphQL (needs GITHUB_TOKEN); [] on any failure."""
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return []
+    query = {"query": "query{user(login:\"%s\"){pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name description url stargazerCount primaryLanguage{name}}}}}}" % USER}
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps(query).encode(),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                 "User-Agent": "springice-sync"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.load(resp)
+        nodes = data["data"]["user"]["pinnedItems"]["nodes"]
+        return [n for n in nodes if n and n.get("name") not in EXCLUDED]
+    except Exception as exc:
+        print(f"pinned fetch failed: {exc}")
+        return []
+
+
+def featured_cards():
+    """Featured cards follow GitHub pinned repos; curated copy for known ones."""
+    pinned = fetch_pinned()
+    if pinned:
+        entries = [(n["name"], n.get("description") or "", n.get("url") or f"https://github.com/{USER}/{n['name']}",
+                    (n.get("primaryLanguage") or {}).get("name") or "", n.get("stargazerCount") or 0)
+                   for n in pinned]
+    else:
+        entries = [(name, "", f"https://github.com/{USER}/{name}", "", 0) for name in FALLBACK_FEATURED]
+    cards = []
+    for name, desc, url, lang, stars in entries:
+        zh_t, en_t, zh_d, en_d = CURATED.get(name, (name, name, desc, desc))
+        meta = " · ".join(x for x in [lang, f"★ {stars}" if stars else ""] if x)
+        meta_html = f'<span class="card-meta">{html.escape(meta)}</span>' if meta else ""
+        cards.append(
+            f'<a class="card" href="{html.escape(url, quote=True)}">'
+            f'<h3 data-zh="{html.escape(zh_t, quote=True)}" data-en="{html.escape(en_t, quote=True)}">{html.escape(zh_t)}</h3>'
+            f'<p data-zh="{html.escape(zh_d, quote=True)}" data-en="{html.escape(en_d, quote=True)}">{html.escape(zh_d)}</p>'
+            f"{meta_html}</a>"
+        )
+    return "\n".join(cards), len(entries)
+
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -266,7 +326,7 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 </div>
 <div class="stats">
 <div class="stat"><b>__CONTRIB_TOTAL__</b><span data-zh="近一年贡献" data-en="Contributions (1y)">近一年贡献</span></div>
-<div class="stat"><b>3</b><span data-zh="开源项目" data-en="Open-source projects">开源项目</span></div>
+<div class="stat"><b>__PROJECT_COUNT__</b><span data-zh="开源项目" data-en="Open-source projects">开源项目</span></div>
 <div class="stat"><b>__SINCE_YEAR__</b><span data-zh="加入 GitHub" data-en="On GitHub since">加入 GitHub</span></div>
 </div>
 <div class="badges" style="justify-content:center;margin-top:26px">
@@ -281,9 +341,7 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 <section>
 <h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
 <div class="cards">
-<a class="card" href="https://github.com/spring-ice/springice-blog"><h3 data-zh="springice-blog · 春天的冰" data-en="springice-blog · Ice in Spring">springice-blog · 春天的冰</h3><p data-zh="自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开" data-en="Self-built engine and console on GitHub, live in about 20 seconds, fast in China">自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开</p></a>
-<a class="card" href="https://github.com/spring-ice/cf2dns-actions"><h3>cf2dns-actions</h3><p data-zh="Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析" data-en="Picks the fastest Cloudflare IPs and syncs them to DNSPod carrier lines every 15 minutes">Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析</p></a>
-<a class="card" href="https://github.com/spring-ice/springice-images"><h3 data-zh="图床 · img.springice.cc" data-en="Image hosting · img.springice.cc">图床 · img.springice.cc</h3><p data-zh="独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开" data-en="Separate image repo with long cache and preferred-IP acceleration">独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开</p></a>
+__FEATURED_CARDS__
 </div>
 </section>
 <section>
@@ -373,8 +431,11 @@ def sync_avatar():
 def main():
     repos = fetch_repos()
     stats = fetch_stats(repos)
+    cards_html, project_count = featured_cards()
     html_text = (
-        TEMPLATE.replace("__REPO_ITEMS__", repo_items(repos))
+        TEMPLATE.replace("__FEATURED_CARDS__", cards_html)
+        .replace("__PROJECT_COUNT__", str(project_count))
+        .replace("__REPO_ITEMS__", repo_items(repos))
         .replace("__ACTIVITY_ITEMS__", activity_items())
         .replace("__CONTRIB_TOTAL__", stats["contrib"])
         .replace("__REPO_COUNT__", stats["repos"])
