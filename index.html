@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>SpringIce · 春天的冰</title>
-<meta name="description" content="SpringIce · 春天的冰 · Building in Rust · Cloudflare · Open Source">
+<title>SpringIce</title>
+<meta name="description" content="SpringIce · Building in Rust · Cloudflare · Open Source">
 <link rel="canonical" href="https://springice.cc/">
 <link rel="icon" href="/avatar.webp" type="image/webp">
 <link rel="preload" as="image" href="/avatar.webp" fetchpriority="high">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a12">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SpringIce · 春天的冰">
+<meta property="og:title" content="SpringIce">
 <meta property="og:description" content="Building in Rust · Cloudflare · Open Source">
 <meta property="og:url" content="https://springice.cc/">
 <meta property="og:image" content="https://springice.cc/avatar.webp">
@@ -66,6 +66,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .grid i.lvx{background:transparent}
 .legend{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:.82rem;margin-top:10px;justify-content:flex-end}
 .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.stack{color:var(--muted);margin:0}
 ul.repos{list-style:none;padding:0;margin:0}
 ul.repos li{padding:11px 2px;border-bottom:1px solid var(--soft)}
 ul.repos li:last-child{border-bottom:none}
@@ -101,7 +102,7 @@ nav .links{gap:14px}
 <header class="hero">
 <img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
 <h1>SpringIce</h1>
-<p class="tagline"><span data-zh="春天的冰" data-en="Ice in Spring">春天的冰</span> · Building in Rust · Cloudflare · Open Source</p>
+<p class="tagline">Building in Rust · Cloudflare · Open Source</p>
 <p class="intro" data-zh="写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools and host all my services on GitHub — zero servers, fast in China.">写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
@@ -111,17 +112,14 @@ nav .links{gap:14px}
 <section>
 <h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
 <div class="cards">
-<a class="card" href="https://github.com/spring-ice/springice-blog"><h3 data-zh="springice-blog · 春天的冰" data-en="springice-blog · Ice in Spring">springice-blog · 春天的冰</h3><p data-zh="自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开" data-en="Self-built engine and console on GitHub, live in about 20 seconds, fast in China">自研引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开</p></a>
-<a class="card" href="https://github.com/spring-ice/cf2dns-actions"><h3 data-zh="cf2dns-actions" data-en="cf2dns-actions">cf2dns-actions</h3><p data-zh="Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析" data-en="Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes">Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析</p></a>
-<a class="card" href="https://github.com/spring-ice/springice-images"><h3 data-zh="图床 · img.springice.cc" data-en="Image hosting · img.springice.cc">图床 · img.springice.cc</h3><p data-zh="独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开" data-en="Separate image repo with long cache and preferred-IP acceleration">独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开</p></a>
+<a class="card" href="https://github.com/spring-ice/springice-blog"><h3>springice-blog</h3><p data-zh="自研博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开" data-en="Self-built blog engine and console on GitHub, live in about 20 seconds, fast in China">自研博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开</p></a>
+<a class="card" href="https://github.com/spring-ice/cf2dns-actions"><h3>cf2dns-actions</h3><p data-zh="Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析" data-en="Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes">Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析</p></a>
+<a class="card" href="https://github.com/spring-ice/springice-images"><h3>springice-images</h3><p data-zh="独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开" data-en="Separate image repo with long cache and preferred-IP acceleration">独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开</p></a>
 </div>
 </section>
 <section>
-<h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
-<div class="panel">
-<div class="contrib"><div class="grid"><i class="lvx"></i><i class="lvx"></i><i class="lvx"></i><i class="lvx"></i><i class="lvx"></i><i class="lvx"></i><i class="lv0" title="2026-06-20"></i><i class="lv0" title="2026-06-21"></i><i class="lv0" title="2026-06-22"></i><i class="lv0" title="2026-06-23"></i><i class="lv0" title="2026-06-24"></i><i class="lv0" title="2026-06-25"></i><i class="lv0" title="2026-06-26"></i><i class="lv0" title="2026-06-27"></i><i class="lv0" title="2026-06-28"></i><i class="lv0" title="2026-06-29"></i><i class="lv0" title="2026-06-30"></i><i class="lv0" title="2026-07-01"></i><i class="lv0" title="2026-07-02"></i><i class="lv0" title="2026-07-03"></i><i class="lv0" title="2026-07-04"></i><i class="lv0" title="2026-07-05"></i><i class="lv0" title="2026-07-06"></i><i class="lv0" title="2026-07-07"></i><i class="lv0" title="2026-07-08"></i><i class="lv0" title="2026-07-09"></i><i class="lv0" title="2026-07-10"></i><i class="lv0" title="2026-07-11"></i><i class="lv0" title="2026-07-12"></i><i class="lv0" title="2026-07-13"></i><i class="lv0" title="2026-07-14"></i><i class="lv0" title="2026-07-15"></i><i class="lv0" title="2026-07-16"></i><i class="lv0" title="2026-07-17"></i><i class="lv0" title="2026-07-18"></i><i class="lv0" title="2026-07-19"></i><i class="lv0" title="2026-07-20"></i><i class="lv0" title="2026-07-21"></i><i class="lv0" title="2026-07-22"></i><i class="lv0" title="2026-07-23"></i><i class="lv0" title="2026-07-24"></i><i class="lv0" title="2026-07-25"></i><i class="lv0" title="2026-07-26"></i><i class="lv0" title="2026-07-27"></i><i class="lv0" title="2026-07-28"></i><i class="lv0" title="2026-07-29"></i><i class="lv0" title="2026-07-30"></i><i class="lv0" title="2026-07-31"></i><i class="lv0" title="2026-08-01"></i><i class="lv0" title="2026-08-02"></i><i class="lv0" title="2026-08-03"></i><i class="lv0" title="2026-08-04"></i><i class="lv0" title="2026-08-05"></i><i class="lv0" title="2026-08-06"></i><i class="lv0" title="2026-08-07"></i><i class="lv0" title="2026-08-08"></i><i class="lv0" title="2026-08-09"></i><i class="lv0" title="2026-08-10"></i><i class="lv0" title="2026-08-11"></i><i class="lv0" title="2026-08-12"></i><i class="lv0" title="2026-08-13"></i><i class="lv0" title="2026-08-14"></i><i class="lv0" title="2026-08-15"></i><i class="lv0" title="2026-08-16"></i><i class="lv0" title="2026-08-17"></i><i class="lv0" title="2026-08-18"></i><i class="lv0" title="2026-08-19"></i><i class="lv0" title="2026-08-20"></i><i class="lv0" title="2026-08-21"></i><i class="lv0" title="2026-08-22"></i><i class="lv0" title="2026-08-23"></i><i class="lv0" title="2026-08-24"></i><i class="lv0" title="2026-08-25"></i><i class="lv0" title="2026-08-26"></i><i class="lv0" title="2026-08-27"></i><i class="lv0" title="2026-08-28"></i><i class="lv0" title="2026-08-29"></i><i class="lv0" title="2026-08-30"></i><i class="lv0" title="2026-08-31"></i><i class="lv0" title="2026-09-01"></i><i class="lv0" title="2026-09-02"></i><i class="lv0" title="2026-09-03"></i><i class="lv0" title="2026-09-04"></i><i class="lv0" title="2026-09-05"></i><i class="lv0" title="2026-09-06"></i><i class="lv0" title="2026-09-07"></i><i class="lv0" title="2026-09-08"></i><i class="lv0" title="2026-09-09"></i><i class="lv0" title="2026-09-10"></i><i class="lv0" title="2026-09-11"></i><i class="lv0" title="2026-09-12"></i><i class="lv0" title="2026-09-13"></i><i class="lv0" title="2026-09-14"></i><i class="lv0" title="2026-09-15"></i><i class="lv0" title="2026-09-16"></i><i class="lv0" title="2026-09-17"></i><i class="lv0" title="2026-09-18"></i><i class="lv0" title="2026-09-19"></i><i class="lv0" title="2026-09-20"></i><i class="lv0" title="2026-09-21"></i><i class="lv0" title="2026-09-22"></i><i class="lv0" title="2026-09-23"></i><i class="lv0" title="2026-09-24"></i><i class="lv0" title="2026-09-25"></i><i class="lv0" title="2026-09-26"></i><i class="lv0" title="2026-09-27"></i><i class="lv0" title="2026-09-28"></i><i class="lv0" title="2026-09-29"></i><i class="lv0" title="2026-09-30"></i><i class="lv0" title="2026-10-01"></i><i class="lv0" title="2026-10-02"></i><i class="lv0" title="2026-10-03"></i><i class="lv0" title="2026-10-04"></i><i class="lv0" title="2026-10-05"></i><i class="lv0" title="2026-10-06"></i><i class="lv0" title="2026-10-07"></i><i class="lv0" title="2026-10-08"></i><i class="lv0" title="2026-10-09"></i><i class="lv0" title="2026-10-10"></i><i class="lv0" title="2026-10-11"></i><i class="lv0" title="2026-10-12"></i><i class="lv0" title="2026-10-13"></i><i class="lv0" title="2026-10-14"></i><i class="lv0" title="2026-10-15"></i><i class="lv0" title="2026-10-16"></i><i class="lv0" title="2026-10-17"></i><i class="lv0" title="2026-10-18"></i><i class="lv0" title="2026-10-19"></i><i class="lv0" title="2026-10-20"></i><i class="lv0" title="2026-10-21"></i><i class="lv0" title="2026-10-22"></i><i class="lv0" title="2026-10-23"></i><i class="lv0" title="2026-10-24"></i><i class="lv0" title="2026-10-25"></i><i class="lv0" title="2026-10-26"></i><i class="lv0" title="2026-10-27"></i><i class="lv0" title="2026-10-28"></i><i class="lv0" title="2026-10-29"></i><i class="lv0" title="2026-10-30"></i><i class="lv0" title="2026-10-31"></i><i class="lv0" title="2026-11-01"></i><i class="lv0" title="2026-11-02"></i><i class="lv0" title="2026-11-03"></i><i class="lv0" title="2026-11-04"></i><i class="lv0" title="2026-11-05"></i><i class="lv0" title="2026-11-06"></i><i class="lv0" title="2026-11-07"></i><i class="lv0" title="2026-11-08"></i><i class="lv0" title="2026-11-09"></i><i class="lv0" title="2026-11-10"></i><i class="lv0" title="2026-11-11"></i><i class="lv0" title="2026-11-12"></i><i class="lv0" title="2026-11-13"></i><i class="lv0" title="2026-11-14"></i><i class="lv0" title="2026-11-15"></i><i class="lv0" title="2026-11-16"></i><i class="lv0" title="2026-11-17"></i><i class="lv0" title="2026-11-18"></i><i class="lv0" title="2026-11-19"></i><i class="lv0" title="2026-11-20"></i><i class="lv0" title="2026-11-21"></i><i class="lv0" title="2026-11-22"></i><i class="lv0" title="2026-11-23"></i><i class="lv0" title="2026-11-24"></i><i class="lv0" title="2026-11-25"></i><i class="lv0" title="2026-11-26"></i><i class="lv0" title="2026-11-27"></i><i class="lv0" title="2026-11-28"></i><i class="lv0" title="2026-11-29"></i><i class="lv0" title="2026-11-30"></i><i class="lv0" title="2026-12-01"></i><i class="lv0" title="2026-12-02"></i><i class="lv0" title="2026-12-03"></i><i class="lv0" title="2026-12-04"></i><i class="lv0" title="2026-12-05"></i><i class="lv0" title="2026-12-06"></i><i class="lv0" title="2026-12-07"></i><i class="lv0" title="2026-12-08"></i><i class="lv0" title="2026-12-09"></i><i class="lv0" title="2026-12-10"></i><i class="lv0" title="2026-12-11"></i><i class="lv0" title="2026-12-12"></i><i class="lv0" title="2026-12-13"></i><i class="lv0" title="2026-12-14"></i><i class="lv0" title="2026-12-15"></i><i class="lv0" title="2026-12-16"></i><i class="lv4" title="2026-12-17"></i><i class="lv4" title="2026-12-18"></i></div></div>
-<div class="legend"><span data-zh="少" data-en="Less">少</span><i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span data-zh="多" data-en="More">多</span></div>
-</div>
+<h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
+<p class="stack">Rust · Cloudflare · Linux · Docker · Git · Python</p>
 </section>
 <footer>© 2026 SpringIce · springice.cc</footer>
 </div>
@@ -131,7 +129,7 @@ var langBtn=document.getElementById('lang-toggle');
 function setLang(l){
 document.documentElement.lang=(l==='en')?'en':'zh-CN';
 document.querySelectorAll('[data-zh]').forEach(function(el){el.textContent=(l==='en')?el.dataset.en:el.dataset.zh;});
-document.title=(l==='en')?'SpringIce · Ice in Spring':'SpringIce · 春天的冰';
+document.title='SpringIce';
 langBtn.textContent=(l==='en')?'中文':'EN';
 try{localStorage.setItem('springice-lang',l);}catch(e){}
 }
