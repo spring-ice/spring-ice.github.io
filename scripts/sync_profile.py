@@ -322,7 +322,7 @@ TEMPLATE = """<!DOCTYPE html>
 body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;transition:background .3s ease,color .3s ease;overflow-x:hidden}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 .halo{position:fixed;top:-220px;left:50%;transform:translateX(-50%);width:760px;height:460px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(50px);z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:22px clamp(16px,4vw,28px) calc(44px + env(safe-area-inset-bottom))}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px clamp(16px,4vw,40px) calc(44px + env(safe-area-inset-bottom))}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 nav .brand{font-weight:700;color:var(--fg);letter-spacing:.02em}
@@ -377,6 +377,40 @@ nav .links{gap:14px}
 .stat b{font-size:1.3rem}
 }
 @media(min-width:641px) and (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+
+.layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:clamp(20px,4vw,40px)}
+.sidebar{position:sticky;top:24px}
+.sidebar .avatar{width:min(296px,100%);height:auto;aspect-ratio:1;border-radius:50%}
+.sidebar h1{font-size:clamp(1.6rem,3vw,2rem);margin:16px 0 2px}
+.username{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+.bio{margin:0 0 16px}
+.side-links{list-style:none;padding:0;margin:16px 0 0;color:var(--muted);font-size:.95rem}
+.side-links li{margin:6px 0;overflow-wrap:anywhere}
+.follow-line{margin-top:14px;color:var(--muted);font-size:.95rem}
+.follow-line b{color:var(--fg)}
+.main{min-width:0}
+.readme-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(20px,3.5vw,36px);backdrop-filter:blur(10px)}
+.readme-card .tagline{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--fg);font-weight:600}
+.readme-card .intro{margin:14px 0 0;max-width:none}
+@media(max-width:1023px){
+.layout{grid-template-columns:1fr}
+.sidebar{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}
+.sidebar .avatar{width:112px}
+.sidebar .side-main{min-width:0}
+.sidebar h1{margin-top:0}
+}
+@media(max-width:767px){
+.cards{grid-template-columns:1fr}
+.cta{flex-direction:column;align-items:stretch}
+}
+@media(min-width:768px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1440px){.wrap{max-width:1400px}}
+@media(max-width:479px){
+.sidebar{grid-template-columns:auto 1fr;column-gap:14px}
+.sidebar .avatar{width:84px}
+.username{margin-bottom:8px}
+.bio{font-size:.95rem}
+}
 @media(prefers-reduced-motion:reduce){.hero,section{animation:none}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--glow)}
@@ -393,16 +427,29 @@ nav .links{gap:14px}
 <button id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
 </span>
 </nav>
-<header class="hero">
-<img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
+<div class="layout">
+<aside class="sidebar">
+<img class="avatar" src="/avatar.webp" width="296" height="296" alt="SpringIce" fetchpriority="high" decoding="async">
+<div class="side-main">
 <h1>SpringIce</h1>
-<p class="tagline">__TAGLINE__</p>
-<p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
-<div class="cta">
+<p class="username">spring-ice</p>
+<p class="bio">__BIO__</p>
+<div class="cta" style="justify-content:flex-start;margin-top:0">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
 <a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
 </div>
-</header>
+<ul class="side-links">
+<li><a href="https://springice.cc">springice.cc</a></li>
+<li><a href="https://blog.springice.cc">blog.springice.cc</a></li>
+</ul>
+<p class="follow-line"><b>__FOLLOWERS__</b> <span data-zh="关注者" data-en="followers">关注者</span> · <b>__FOLLOWING__</b> <span data-zh="正在关注" data-en="following">正在关注</span></p>
+</div>
+</aside>
+<main class="main">
+<div class="readme-card">
+<p class="tagline">__TAGLINE__</p>
+<p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
+</div>
 <section>
 <h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
 <div class="cards">
@@ -413,6 +460,15 @@ __FEATURED_CARDS__
 <h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
 <p class="stack">__STACK__</p>
 </section>
+<section>
+<h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
+<div class="panel">
+<div class="contrib"><div class="grid">__CONTRIB_GRID__</div></div>
+<div class="legend"><span data-zh="少" data-en="Less">少</span><i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span data-zh="多" data-en="More">多</span></div>
+</div>
+</section>
+</main>
+</div>
 <footer>© 2026 SpringIce · springice.cc</footer>
 </div>
 <script>
@@ -488,12 +544,19 @@ def main():
     repos = fetch_repos()
     stats = fetch_stats(repos)
     profile = fetch_profile()
+    try:
+        account = fetch_json(f"https://api.github.com/users/{USER}")
+    except Exception:
+        account = {}
     html_text = (
         TEMPLATE.replace("__FEATURED_CARDS__", profile_cards(profile))
         .replace("__TAGLINE__", html.escape(profile["tagline"]))
         .replace("__INTRO_ZH__", html.escape(profile["intro"], quote=True))
         .replace("__INTRO_EN__", html.escape(EN_INTRO, quote=True))
         .replace("__STACK__", html.escape(profile["stack"]))
+        .replace("__BIO__", html.escape(account.get("bio") or profile["tagline"]))
+        .replace("__FOLLOWERS__", str(account.get("followers", 0)))
+        .replace("__FOLLOWING__", str(account.get("following", 0)))
         .replace("__REPO_ITEMS__", repo_items(repos))
         .replace("__ACTIVITY_ITEMS__", activity_items())
         .replace("__CONTRIB_TOTAL__", stats["contrib"])
