@@ -272,7 +272,7 @@ def fetch_profile():
         profile["intro"] = plain[1]
     stack_at = next((i for i, ln in enumerate(lines) if ln.startswith("## 技术栈")), None)
     if stack_at is not None:
-        after = [ln for ln in lines[stack_at + 1:] if ln]
+        after = [ln for ln in lines[stack_at + 1:] if ln and not ln.startswith(("<!--", "!"))]
         if after:
             profile["stack"] = after[0]
     projects = []
@@ -289,11 +289,17 @@ def profile_cards(profile):
     cards = []
     for name, url, desc in profile["projects"]:
         en = EN_DESC.get(name, desc)
+        meta = ""
+        try:
+            r = fetch_json(f"https://api.github.com/repos/{USER}/{name}")
+            meta = f'<p class="meta">★ {r["stargazers_count"]} · {html.escape(r["language"] or "-")} · {r["pushed_at"][:10]}</p>'
+        except Exception as exc:
+            print(f"repo meta failed {name}: {exc}")
         cards.append(
             f'<a class="card" href="{html.escape(url, quote=True)}">'
             f"<h3>{html.escape(name)}</h3>"
             f'<p data-zh="{html.escape(desc, quote=True)}" data-en="{html.escape(en, quote=True)}">{html.escape(desc)}</p>'
-            "</a>"
+            f"{meta}</a>"
         )
     return "\n".join(cards)
 
@@ -357,7 +363,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .card{display:block;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;color:var(--fg);backdrop-filter:blur(10px);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px var(--glow);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem}
-.card p{margin:0;color:var(--muted);font-size:.93rem}
+.card .meta{color:var(--accent);font-size:.85rem;margin-top:10px}.card p{margin:0;color:var(--muted);font-size:.93rem}
 .snake{width:100%;height:auto;display:block}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
 .contrib{padding-bottom:4px}
 .grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;width:100%;margin:0 auto}
