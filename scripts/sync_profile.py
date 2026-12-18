@@ -252,7 +252,7 @@ def stack_badges(stack):
     items=[x.strip() for x in stack.split("·") if x.strip()]
     out=[]
     for x in items:
-        icon=f'<svg viewBox="0 0 24 24" width="16" height="16" fill="{STACK_COLORS.get(x,"#38bdf8")}" aria-hidden="true"><path d="{STACK_ICONS[x]}"/></svg>' if x in STACK_ICONS else f'<i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>'
+        icon=f'<svg viewBox="0 0 24 24" width="18" height="18" fill="{STACK_COLORS.get(x,"#38bdf8")}" aria-hidden="true"><path d="{STACK_ICONS[x]}"/></svg>' if x in STACK_ICONS else f'<i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>'
         out.append(f'<span class="badge">{icon}{x}</span>')
     return "".join(out)
 
@@ -357,9 +357,13 @@ h1{font-size:clamp(2.6rem,9vw,3.6rem);line-height:1.12;margin:22px 0 8px;letter-
 section{margin-top:clamp(38px,7vw,56px);animation:rise .8s ease both}
 h2{font-size:1.25rem;margin:0 0 18px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--soft)}
-.badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge{border:1px solid var(--border);border-radius:999px;padding:2px 13px;font-size:.88rem;background:var(--card);backdrop-filter:blur(8px)}
-.badge i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:24px 18px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(10px)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-size:15px;font-weight:600;transition:transform .2s ease,border-color .2s ease}
+.badge:hover{transform:translateY(-2px);border-color:var(--accent)}
+.badge svg{flex:none}
+.badge i{width:9px;height:9px;border-radius:50%}
+
+
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .card{display:block;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;color:var(--fg);backdrop-filter:blur(10px);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px var(--glow);text-decoration:none}
@@ -384,7 +388,7 @@ footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.93rem}
 @media(max-width:640px){
 nav .links{gap:14px}
 .cta{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
-.badges{justify-content:center!important}
+
 .card{padding:16px 18px}
 .snake{width:100%;height:auto;display:block}.panel{padding:16px 14px}
 .stat b{font-size:1.3rem}
