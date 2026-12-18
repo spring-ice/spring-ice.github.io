@@ -23,9 +23,17 @@ jobs:
           git add index.html avatar.webp snake.svg snake-dark.svg
           git diff --cached --quiet || git commit -m "chore: sync profile from spring-ice README"
           git push
-      - name: Warm cache
+      - name: Purge and warm cache
+        env:
+          CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
         run: |
           sleep 20
+          if [ -n "$CF_PURGE_TOKEN" ]; then
+            curl -s -X POST "https://api.cloudflare.com/client/v4/zones/8251010fccf1789c520614c181a8bcf8/purge_cache" \
+              -H "Authorization: Bearer $CF_PURGE_TOKEN" -H "Content-Type: application/json" \
+              --data '{"files":["https://springice.cc/","https://www.springice.cc/","https://springice.cc/avatar.webp","https://springice.cc/snake.svg","https://springice.cc/snake-dark.svg"]}'
+            echo
+          fi
           for url in https://springice.cc/ https://springice.cc/avatar.webp https://springice.cc/snake.svg; do
             curl -s -o /dev/null -w "$url %{http_code} %{time_total}s\n" "$url" || true
           done
