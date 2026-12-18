@@ -236,7 +236,7 @@ DEFAULT_PROFILE = {
          "独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开"),
     ],
 }
-EN_INTRO = "I build small tools and host all my services on GitHub — zero servers, fast in China."
+EN_INTRO = "I build open-source tools: a self-built blog engine, image hosting and preferred-IP acceleration, all on GitHub — zero servers, fast in China."
 EN_DESC = {
     "springice-blog": "Self-built blog engine and console on GitHub, live in about 20 seconds, fast in China",
     "cf2dns-actions": "Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes",
@@ -345,7 +345,7 @@ nav button:hover{border-color:var(--accent)}
 .hero{text-align:center;padding:clamp(30px,7vw,64px) 0 22px;animation:rise .8s ease both}
 .avatar{width:clamp(92px,24vw,112px);height:clamp(92px,24vw,112px);border-radius:50%;border:2px solid var(--border);box-shadow:0 10px 40px var(--glow)}
 h1{font-size:clamp(2.6rem,9vw,3.6rem);line-height:1.12;margin:22px 0 8px;letter-spacing:-.02em;background:linear-gradient(92deg,var(--fg) 30%,var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-size:clamp(1.02rem,4.2vw,1.18rem);color:var(--muted);margin:0}
+.typing{color:var(--accent);font-size:1.02rem;min-height:1.7em;margin:2px 0 0;font-weight:600}.cursor{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.tagline{font-size:clamp(1.02rem,4.2vw,1.18rem);color:var(--muted);margin:0}
 .intro{max-width:600px;margin:20px auto 0;color:var(--muted);text-wrap:balance}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .btn{border:1px solid var(--border);border-radius:999px;padding:10px 22px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:var(--fg);font-weight:600;backdrop-filter:blur(8px);transition:transform .18s ease,border-color .18s ease}
@@ -407,7 +407,7 @@ nav .links{gap:14px}
 .follow-line b{color:var(--fg)}
 .main{min-width:0}
 .readme-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(20px,3.5vw,36px);backdrop-filter:blur(10px)}
-.readme-card .tagline{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--fg);font-weight:600}
+.readme-card .typing{color:var(--accent);font-size:1.02rem;min-height:1.7em;margin:2px 0 0;font-weight:600}.cursor{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.tagline{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--fg);font-weight:600}
 .readme-card .intro{margin:14px 0 0;max-width:none}
 @media(max-width:1023px){
 .layout{grid-template-columns:1fr}
@@ -449,6 +449,7 @@ nav .links{gap:14px}
 <img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
 <h1 data-zh="春天的冰" data-en="SpringIce">春天的冰</h1>
 <p class="tagline">__TAGLINE__</p>
+<p class="typing"><span id="typing"></span><span class="cursor">|</span></p>
 <p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
@@ -489,6 +490,19 @@ document.title=(l==='en')?'SpringIce':'SpringIce';if(window.__langManual){try{lo
 var saved=null;try{saved=localStorage.getItem('springice-lang');}catch(e){}
 setLang(saved||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));
 langBtn.addEventListener('click',function(){window.__langManual=true;setLang(document.documentElement.lang==='en'?'zh':'en');});
+
+var phrases={zh:['自研博客引擎','Cloudflare 优选加速','独立图床','零服务器 · 全托管'],en:['Self-built blog engine','Cloudflare preferred-IP','Image hosting','Zero servers · All on GitHub']};
+var pi=0,ci=0,del=false,typingEl=document.getElementById('typing');
+function typeTick(){
+  var lang=document.documentElement.lang==='en'?'en':'zh';
+  var word=phrases[lang][pi%phrases[lang].length];
+  typingEl.textContent=word.slice(0,ci);
+  if(!del){ci++;if(ci>word.length){del=true;setTimeout(typeTick,1600);return;}}
+  else{ci--;if(ci===0){del=false;pi++;}}
+  setTimeout(typeTick,del?38:95);
+}
+if(typingEl&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)typeTick();
+else if(typingEl)typingEl.textContent=phrases.zh[0];
 var themeBtn=document.getElementById('theme-toggle');
 var order=['auto','light','dark'];var icons={auto:'◐',light:'☀',dark:'☾'};
 function currentTheme(){var t=null;try{t=localStorage.getItem('springice-theme');}catch(e){}return (t==='light'||t==='dark')?t:'auto';}
