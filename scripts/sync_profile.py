@@ -259,7 +259,7 @@ def fetch_profile():
         print(f"profile README fetch failed, using defaults: {exc}")
         return profile
     lines = [ln.strip() for ln in text.splitlines()]
-    plain = [ln for ln in lines if ln and not ln.startswith(("#", "|", "<", "["))]
+    plain = [ln for ln in lines if ln and not ln.startswith(("#", "|", "<", "[", "!"))]
     if plain:
         profile["tagline"] = plain[0]
     if len(plain) > 1:
