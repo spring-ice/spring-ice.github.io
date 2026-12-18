@@ -252,7 +252,7 @@ def stack_badges(stack):
     items=[x.strip() for x in stack.split("·") if x.strip()]
     out=[]
     for x in items:
-        icon=f'<svg viewBox="0 0 24 24" width="16" height="16" fill="{STACK_COLORS.get(x,"#38bdf8")}" aria-hidden="true"><path d="{STACK_ICONS[x]}"/></svg>' if x in STACK_ICONS else f'<i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>'
+        icon=f'<svg viewBox="0 0 24 24" width="13" height="13" fill="{STACK_COLORS.get(x,"#38bdf8")}" aria-hidden="true"><path d="{STACK_ICONS[x]}"/></svg>' if x in STACK_ICONS else f'<i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>'
         out.append(f'<span class="badge">{icon}{x}</span>')
     return "".join(out)
 
@@ -357,8 +357,8 @@ h1{font-size:clamp(2.6rem,9vw,3.6rem);line-height:1.12;margin:22px 0 8px;letter-
 section{margin-top:clamp(30px,6vw,48px);animation:rise .8s ease both}
 h2{font-size:1.4rem;margin:0 0 18px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--soft)}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px 14px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(10px)}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-size:13px;font-weight:600;transition:transform .2s ease,border-color .2s ease}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px 10px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(10px)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-size:12px;font-weight:600;transition:transform .2s ease,border-color .2s ease}
 .badge:hover{transform:translateY(-2px);border-color:var(--accent)}
 .badge svg{flex:none}
 .badge i{width:9px;height:9px;border-radius:50%}
@@ -369,7 +369,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px var(--glow);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem}
 .card .meta{color:var(--accent);font-size:.85rem;margin-top:10px}.card p{margin:0;color:var(--muted);font-size:.93rem}
-.snake{width:100%;height:auto;display:block}.snake-panel{padding:10px 12px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
+.snake{width:100%;height:clamp(96px,24vw,180px);object-fit:cover;object-position:center;display:block}.snake-panel{padding:8px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
 .contrib{padding-bottom:4px}
 .grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;width:100%;margin:0 auto}
 .grid i{aspect-ratio:1;border-radius:2px;background:var(--c0)}
@@ -390,7 +390,7 @@ nav .links{gap:14px}
 .cta{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
 
 .card{padding:16px 18px}
-.snake{width:100%;height:auto;display:block}.snake-panel{padding:10px 12px}.panel{padding:16px 14px}
+.snake{width:100%;height:clamp(96px,24vw,180px);object-fit:cover;object-position:center;display:block}.snake-panel{padding:8px}.panel{padding:12px 10px}
 .stat b{font-size:1.3rem}
 }
 @media(min-width:641px) and (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
