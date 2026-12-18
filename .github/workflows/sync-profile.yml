@@ -19,13 +19,20 @@ jobs:
       - run: python scripts/sync_profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: |
+      - id: commit
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html avatar.webp snake.svg snake-dark.svg
-          git diff --cached --quiet || git commit -m "chore: sync profile from spring-ice README"
-          git push
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: sync profile from spring-ice README"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Purge and warm cache
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push' 
         env:
           CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
         run: |
