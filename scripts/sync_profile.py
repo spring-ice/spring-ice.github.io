@@ -1,4 +1,6 @@
-"""Generate springice.cc homepage (index.html) from GitHub profile data.
+"""Generate springice.cc homepage (index.html + assets/style.css/theme.js/app.js)
+from GitHub profile data. HTML/CSS/JS are separate files; index.html only
+references the assets with content-hash versions.
 
 Homepage features baked into the template:
 - Light/dark theme follows the system by default, manual toggle overrides.
@@ -6,6 +8,7 @@ Homepage features baked into the template:
 - Blog entry link to blog.springice.cc.
 All resources are local (avatar.webp) so everything loads via springice.cc.
 """
+import hashlib
 import html
 import re
 from collections import Counter
@@ -17,7 +20,9 @@ from pathlib import Path
 
 USER = "spring-ice"
 EXCLUDED = {"spring-ice", "spring-ice.github.io"}
-INDEX = Path(__file__).resolve().parent.parent / "index.html"
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+ASSETS = ROOT / "assets"
 
 
 def fetch_json(url):
@@ -309,38 +314,9 @@ def profile_cards(profile):
     return "\n".join(cards)
 
 
-TEMPLATE = """<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>SpringIce</title>
-<meta name="description" content="SpringIce（春天的冰）：做开源小工具的人。博客引擎、图床与 Cloudflare 优选 IP 加速，全部托管在 GitHub，零服务器，国内秒开。">
-<meta name="keywords" content="SpringIce,春天的冰,开源,博客引擎,Cloudflare,优选IP,GitHub Pages,Rust">
-<meta name="author" content="SpringIce">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://springice.cc/">
-<link rel="icon" href="/avatar.webp" type="image/webp">
-<link rel="preload" as="image" href="/avatar.webp" fetchpriority="high">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a12">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SpringIce">
-<meta property="og:description" content="Building in Rust · Cloudflare · Open Source">
-<meta property="og:url" content="https://springice.cc/">
-<meta property="og:image" content="https://springice.cc/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"SpringIce","url":"https://springice.cc/","sameAs":["https://github.com/spring-ice","https://blog.springice.cc/"],"knowsAbout":["Rust","Cloudflare","Open Source"]}</script>
-<meta name="twitter:card" content="summary">
-<script>
-(function(){try{var t=localStorage.getItem('springice-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
-</script>
-<style>
-:root{--bg:#f4f8fc;--fg:#12222e;--muted:#5a7183;--card:rgba(255,255,255,.62);--border:rgba(18,60,90,.14);--soft:rgba(18,60,90,.1);--link:#0277bd;--accent:#0288d1;--accent2:#26c6da;--btn:rgba(255,255,255,.7);--c0:#dbe7ef;--c1:#9be9a8;--c2:#40c463;--c3:#30a14e;--c4:#216e39;--glow:rgba(38,198,218,.35)}
+# --- Static assets: CSS/JS live in assets/, index.html only references them.
+# Content-hash query (?v=...) busts browser/edge cache on every change.
+CSS = """:root{--bg:#f4f8fc;--fg:#12222e;--muted:#5a7183;--card:rgba(255,255,255,.62);--border:rgba(18,60,90,.14);--soft:rgba(18,60,90,.1);--link:#0277bd;--accent:#0288d1;--accent2:#26c6da;--btn:rgba(255,255,255,.7);--c0:#dbe7ef;--c1:#9be9a8;--c2:#40c463;--c3:#30a14e;--c4:#216e39;--glow:rgba(38,198,218,.35)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050a12;--fg:#e8f2f8;--muted:#8fa8ba;--card:rgba(13,25,38,.55);--border:rgba(140,200,240,.16);--soft:rgba(140,200,240,.12);--link:#4fc3f7;--accent:#29b6f6;--accent2:#80deea;--btn:rgba(13,25,38,.7);--c0:#12222e;--c1:#0e4429;--c2:#006d32;--c3:#26a641;--c4:#39d353;--glow:rgba(41,182,246,.35)}}
 :root[data-theme="dark"]{--bg:#050a12;--fg:#e8f2f8;--muted:#8fa8ba;--card:rgba(13,25,38,.55);--border:rgba(140,200,240,.16);--soft:rgba(140,200,240,.12);--link:#4fc3f7;--accent:#29b6f6;--accent2:#80deea;--btn:rgba(13,25,38,.7);--c0:#12222e;--c1:#0e4429;--c2:#006d32;--c3:#26a641;--c4:#39d353;--glow:rgba(41,182,246,.35)}
 *{box-sizing:border-box}
@@ -444,53 +420,14 @@ nav .links{gap:14px}
 @media(prefers-reduced-motion:reduce){.hero,section{animation:none}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--glow)}
-</style>
-</head>
-<body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="halo" aria-hidden="true"></div>
-<div class="wrap">
-<nav>
-<span class="brand">SpringIce</span>
-<span class="links">
-<button id="lang-toggle" type="button" aria-label="Switch language">EN</button>
-<button id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
-</span>
-</nav>
-<header class="hero">
-<img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
-<h1 data-zh="春天的冰" data-en="SpringIce">春天的冰</h1>
-<p class="tagline">__TAGLINE__</p>
-<p class="typing"><span id="typing"></span><span class="cursor">|</span></p>
-<p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
-<div class="cta">
-<a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
-<a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
-</div>
-</header>
-<section>
-<h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
-<div class="cards">
-__FEATURED_CARDS__
-</div>
-</section>
-<section>
-<h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
-<div class="badges">__STACK_BADGES__</div>
-</section>
-<section>
-<h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
-<div class="panel snake-panel">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="/snake-dark.svg?v=20261218b">
-<img class="snake" src="/snake.svg?v=20261218b" alt="contribution snake" loading="lazy" decoding="async">
-</picture>
-</div>
-</section>
-<footer>© 2026 SpringIce · springice.cc</footer>
-</div>
-<script>
-(function(){
+"""
+
+
+THEME_JS = """(function(){try{var t=localStorage.getItem('springice-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+"""
+
+
+APP_JS = """(function(){
 var langBtn=document.getElementById('lang-toggle');
 function setLang(l){
 document.documentElement.lang=(l==='en')?'en':'zh-CN';
@@ -552,7 +489,83 @@ window.addEventListener('resize',function(){resize();if(reduced)draw(0);});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}});
 new MutationObserver(function(){if(reduced)draw(0);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
-</script>
+"""
+
+
+TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SpringIce</title>
+<meta name="description" content="SpringIce（春天的冰）：做开源小工具的人。博客引擎、图床与 Cloudflare 优选 IP 加速，全部托管在 GitHub，零服务器，国内秒开。">
+<meta name="keywords" content="SpringIce,春天的冰,开源,博客引擎,Cloudflare,优选IP,GitHub Pages,Rust">
+<meta name="author" content="SpringIce">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://springice.cc/">
+<link rel="icon" href="/avatar.webp" type="image/webp">
+<link rel="preload" as="image" href="/avatar.webp" fetchpriority="high">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpringIce">
+<meta property="og:description" content="Building in Rust · Cloudflare · Open Source">
+<meta property="og:url" content="https://springice.cc/">
+<meta property="og:image" content="https://springice.cc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"SpringIce","url":"https://springice.cc/","sameAs":["https://github.com/spring-ice","https://blog.springice.cc/"],"knowsAbout":["Rust","Cloudflare","Open Source"]}</script>
+<meta name="twitter:card" content="summary">
+<script src="/assets/theme.js?v=__THEME_V__"></script>
+<link rel="stylesheet" href="/assets/style.css?v=__CSS_V__">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="halo" aria-hidden="true"></div>
+<div class="wrap">
+<nav>
+<span class="brand">SpringIce</span>
+<span class="links">
+<button id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+<button id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+</span>
+</nav>
+<header class="hero">
+<img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
+<h1 data-zh="春天的冰" data-en="SpringIce">春天的冰</h1>
+<p class="tagline">__TAGLINE__</p>
+<p class="typing"><span id="typing"></span><span class="cursor">|</span></p>
+<p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
+<div class="cta">
+<a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
+<a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
+</div>
+</header>
+<section>
+<h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
+<div class="cards">
+__FEATURED_CARDS__
+</div>
+</section>
+<section>
+<h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
+<div class="badges">__STACK_BADGES__</div>
+</section>
+<section>
+<h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
+<div class="panel snake-panel">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/snake-dark.svg?v=20261218b">
+<img class="snake" src="/snake.svg?v=20261218b" alt="contribution snake" loading="lazy" decoding="async">
+</picture>
+</div>
+</section>
+<footer>© 2026 SpringIce · springice.cc</footer>
+</div>
+<script src="/assets/app.js?v=__APP_V__"></script>
 </body>
 </html>
 """
@@ -607,6 +620,14 @@ def main():
         .replace("__SINCE_YEAR__", stats["since"])
         .replace("__CONTRIB_GRID__", stats["grid"])
     )
+    ASSETS.mkdir(exist_ok=True)
+    versions = {}
+    for name, body in (("style.css", CSS), ("theme.js", THEME_JS), ("app.js", APP_JS)):
+        (ASSETS / name).write_text(body, encoding="utf-8")
+        versions[name] = hashlib.sha256(body.encode("utf-8")).hexdigest()[:8]
+    html_text = (html_text.replace("__CSS_V__", versions["style.css"])
+                 .replace("__THEME_V__", versions["theme.js"])
+                 .replace("__APP_V__", versions["app.js"]))
     html_text = re.sub(r">\s+<", "><", html_text)
     html_text = re.sub(r"\n\s*\n+", "\n", html_text)
     INDEX.write_text(html_text, encoding="utf-8")

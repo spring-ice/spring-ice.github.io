@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "assets/**"
       - "scripts/**"
       - "avatar.webp"
       - "snake.svg"
@@ -35,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html avatar.webp snake.svg snake-dark.svg
+          git add index.html assets avatar.webp snake.svg snake-dark.svg
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -52,12 +53,12 @@ jobs:
           if [ -n "$CF_PURGE_TOKEN" ]; then
             curl -s -X POST "https://api.cloudflare.com/client/v4/zones/8251010fccf1789c520614c181a8bcf8/purge_cache" \
               -H "Authorization: Bearer $CF_PURGE_TOKEN" -H "Content-Type: application/json" \
-              --data '{"files":["https://springice.cc/","https://www.springice.cc/","https://springice.cc/avatar.webp","https://springice.cc/snake.svg","https://springice.cc/snake-dark.svg"]}'
+              --data '{"files":["https://springice.cc/","https://www.springice.cc/","https://springice.cc/avatar.webp","https://springice.cc/snake.svg","https://springice.cc/snake-dark.svg","https://springice.cc/assets/style.css","https://springice.cc/assets/theme.js","https://springice.cc/assets/app.js"]}'
             echo
           fi
           UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
           for round in 1 2 3; do
-            for url in https://springice.cc/ https://www.springice.cc/ https://springice.cc/avatar.webp https://springice.cc/snake.svg https://springice.cc/snake-dark.svg; do
+            for url in https://springice.cc/ https://www.springice.cc/ https://springice.cc/avatar.webp https://springice.cc/snake.svg https://springice.cc/snake-dark.svg https://springice.cc/assets/style.css https://springice.cc/assets/theme.js https://springice.cc/assets/app.js; do
               curl -s -A "$UA" -o /dev/null -w "warm$round $url %{http_code} %{time_total}s\n" "$url" || true
               sleep 1
             done
