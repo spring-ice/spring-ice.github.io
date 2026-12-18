@@ -505,7 +505,6 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://springice.cc/">
 <link rel="icon" href="/avatar.webp" type="image/webp">
-<link rel="preload" as="image" href="/avatar.webp" fetchpriority="high">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a12">
 <meta property="og:type" content="website">
