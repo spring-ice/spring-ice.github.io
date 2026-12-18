@@ -252,7 +252,7 @@ def stack_badges(stack):
     items=[x.strip() for x in stack.split("·") if x.strip()]
     out=[]
     for x in items:
-        icon=f'<svg viewBox="0 0 24 24" width="14" height="14" fill="{STACK_COLORS.get(x,"#38bdf8")}" aria-hidden="true"><path d="{STACK_ICONS[x]}"/></svg>' if x in STACK_ICONS else f'<i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>'
+        icon=f'<svg viewBox="0 0 24 24" width="16" height="16" fill="{STACK_COLORS.get(x,"#38bdf8")}" aria-hidden="true"><path d="{STACK_ICONS[x]}"/></svg>' if x in STACK_ICONS else f'<i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>'
         out.append(f'<span class="badge">{icon}{x}</span>')
     return "".join(out)
 
@@ -342,7 +342,7 @@ nav .brand{font-weight:700;color:var(--fg);letter-spacing:.02em}
 nav .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:.95rem}
 nav button{background:var(--btn);color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:6px 14px;min-height:36px;font-size:.88rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
 nav button:hover{border-color:var(--accent)}
-.hero{text-align:center;padding:clamp(44px,9vw,76px) 0 30px;animation:rise .8s ease both}
+.hero{text-align:center;padding:clamp(30px,7vw,64px) 0 22px;animation:rise .8s ease both}
 .avatar{width:clamp(92px,24vw,112px);height:clamp(92px,24vw,112px);border-radius:50%;border:2px solid var(--border);box-shadow:0 10px 40px var(--glow)}
 h1{font-size:clamp(2.6rem,9vw,3.6rem);line-height:1.12;margin:22px 0 8px;letter-spacing:-.02em;background:linear-gradient(92deg,var(--fg) 30%,var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{font-size:clamp(1.02rem,4.2vw,1.18rem);color:var(--muted);margin:0}
@@ -354,11 +354,11 @@ h1{font-size:clamp(2.6rem,9vw,3.6rem);line-height:1.12;margin:22px 0 8px;letter-
 .stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:520px;margin:44px auto 8px;text-align:center}
 .stat b{display:block;font-size:1.45rem;line-height:1.25}
 .stat span{color:var(--muted);font-size:.85rem}
-section{margin-top:clamp(38px,7vw,56px);animation:rise .8s ease both}
-h2{font-size:1.25rem;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+section{margin-top:clamp(30px,6vw,48px);animation:rise .8s ease both}
+h2{font-size:1.4rem;margin:0 0 18px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px 14px;background:var(--card);border:1px solid var(--border);border-radius:18px;backdrop-filter:blur(10px)}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-size:13px;font-weight:600;transition:transform .2s ease,border-color .2s ease}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-size:13px;font-weight:600;transition:transform .2s ease,border-color .2s ease}
 .badge:hover{transform:translateY(-2px);border-color:var(--accent)}
 .badge svg{flex:none}
 .badge i{width:9px;height:9px;border-radius:50%}
@@ -369,7 +369,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px var(--glow);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem}
 .card .meta{color:var(--accent);font-size:.85rem;margin-top:10px}.card p{margin:0;color:var(--muted);font-size:.93rem}
-.snake{width:100%;height:auto;display:block;min-width:min(720px,100%)}.snake-panel{overflow-x:auto;padding:12px 8px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
+.snake{width:100%;height:auto;display:block}.snake-panel{padding:10px 12px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
 .contrib{padding-bottom:4px}
 .grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;width:100%;margin:0 auto}
 .grid i{aspect-ratio:1;border-radius:2px;background:var(--c0)}
@@ -390,7 +390,7 @@ nav .links{gap:14px}
 .cta{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
 
 .card{padding:16px 18px}
-.snake{width:100%;height:auto;display:block;min-width:min(720px,100%)}.snake-panel{overflow-x:auto;padding:12px 8px}.panel{padding:16px 14px}
+.snake{width:100%;height:auto;display:block}.snake-panel{padding:10px 12px}.panel{padding:16px 14px}
 .stat b{font-size:1.3rem}
 }
 @media(min-width:641px) and (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
