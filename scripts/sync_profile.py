@@ -285,7 +285,7 @@ def fetch_profile():
     for ln in lines:
         m = re.match(r"\|\s*\[([^\]]+)\]\((https?://[^)]+)\)\s*\|\s*([^|]+)\|", ln)
         if m:
-            projects.append((m.group(1).strip(), m.group(2).strip(), m.group(3).strip()))
+            projects.append((re.sub(r"<[^>]+>", "", m.group(1)).strip(), m.group(2).strip(), m.group(3).strip()))
     if projects:
         profile["projects"] = projects
     return profile
