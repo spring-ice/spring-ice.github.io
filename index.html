@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>SpringIce</title>
-<meta name="description" content="SpringIce（春天的冰）：做开源小工具的人。自研博客引擎、图床与 Cloudflare 优选 IP 加速，全部托管在 GitHub，零服务器，国内秒开。">
+<meta name="description" content="SpringIce（春天的冰）：做开源小工具的人。博客引擎、图床与 Cloudflare 优选 IP 加速，全部托管在 GitHub，零服务器，国内秒开。">
 <meta name="keywords" content="SpringIce,春天的冰,开源,博客引擎,Cloudflare,优选IP,GitHub Pages,Rust">
 <meta name="author" content="SpringIce">
 <meta name="robots" content="index,follow">
@@ -151,7 +151,7 @@ nav .links{gap:14px}
 <h1 data-zh="春天的冰" data-en="SpringIce">春天的冰</h1>
 <p class="tagline">Building in Rust · Cloudflare · Open Source</p>
 <p class="typing"><span id="typing"></span><span class="cursor">|</span></p>
-<p class="intro" data-zh="做开源小工具的人。自研博客引擎、图床与优选 IP 加速，全部托管在 GitHub，零服务器，国内秒开。" data-en="I build open-source tools and host everything on GitHub — zero servers, fast in China.">做开源小工具的人。自研博客引擎、图床与优选 IP 加速，全部托管在 GitHub，零服务器，国内秒开。</p>
+<p class="intro" data-zh="做开源小工具的人，服务全托管在 GitHub，零服务器，国内秒开。" data-en="I build open-source tools and host everything on GitHub — zero servers, fast in China.">做开源小工具的人，服务全托管在 GitHub，零服务器，国内秒开。</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
 <a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
@@ -160,7 +160,7 @@ nav .links{gap:14px}
 <section>
 <h2 data-zh="精选项目" data-en="Featured">精选项目</h2>
 <div class="cards">
-<a class="card" href="https://github.com/spring-ice/springice-blog"><h3>springice-blog</h3><p data-zh="自研博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开" data-en="Self-built blog engine and console on GitHub, live in about 20 seconds, fast in China">自研博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开</p></a>
+<a class="card" href="https://github.com/spring-ice/springice-blog"><h3>springice-blog</h3><p data-zh="博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开" data-en="Blog engine and console on GitHub, live in about 20 seconds, fast in China">博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开</p></a>
 <a class="card" href="https://github.com/spring-ice/cf2dns-actions"><h3>cf2dns-actions</h3><p data-zh="Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析" data-en="Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes">Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析</p></a>
 <a class="card" href="https://github.com/spring-ice/springice-images"><h3>springice-images</h3><p data-zh="独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开" data-en="Separate image repo with long cache and preferred-IP acceleration">独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开</p></a>
 </div>
@@ -194,7 +194,7 @@ var saved=null;try{saved=localStorage.getItem('springice-lang');}catch(e){}
 setLang(saved||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));
 langBtn.addEventListener('click',function(){window.__langManual=true;setLang(document.documentElement.lang==='en'?'zh':'en');});
 
-var phrases={zh:['自研博客引擎','Cloudflare 优选加速','独立图床','零服务器 · 全托管'],en:['Self-built blog engine','Cloudflare preferred-IP','Image hosting','Zero servers · All on GitHub']};
+var phrases={zh:['博客引擎','Cloudflare 优选加速','独立图床','零服务器 · 全托管'],en:['Blog engine','Cloudflare preferred-IP','Image hosting','Zero servers · All on GitHub']};
 var pi=0,ci=0,del=false,typingEl=document.getElementById('typing');
 function typeTick(){
   var lang=document.documentElement.lang==='en'?'en':'zh';
