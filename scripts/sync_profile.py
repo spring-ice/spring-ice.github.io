@@ -244,6 +244,12 @@ EN_DESC = {
 }
 
 
+
+STACK_COLORS={"Rust":"#dea584","Cloudflare":"#f38020","Linux":"#fcc624","Docker":"#2496ed","Git":"#f05032","Python":"#3776ab","JavaScript":"#f1e05a","TypeScript":"#3178c6","HTML":"#e34c26","CSS":"#563d7c","Go":"#00add8","Shell":"#89e051"}
+def stack_badges(stack):
+    items=[x.strip() for x in stack.split("·") if x.strip()]
+    return "".join(f'<span class="badge"><i style="background:{STACK_COLORS.get(x,"#38bdf8")}"></i>{x}</span>' for x in items)
+
 def fetch_profile():
     """Canonical homepage content lives in the profile README (spring-ice/spring-ice).
 
@@ -352,7 +358,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px var(--glow);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem}
 .card p{margin:0;color:var(--muted);font-size:.93rem}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
+.snake{width:100%;height:auto;display:block}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
 .contrib{padding-bottom:4px}
 .grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;width:100%;margin:0 auto}
 .grid i{aspect-ratio:1;border-radius:2px;background:var(--c0)}
@@ -373,7 +379,7 @@ nav .links{gap:14px}
 .cta{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
 .badges{justify-content:center!important}
 .card{padding:16px 18px}
-.panel{padding:16px 14px}
+.snake{width:100%;height:auto;display:block}.panel{padding:16px 14px}
 .stat b{font-size:1.3rem}
 }
 @media(min-width:641px) and (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
@@ -446,13 +452,15 @@ __FEATURED_CARDS__
 </section>
 <section>
 <h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
-<p class="stack">__STACK__</p>
+<div class="badges">__STACK_BADGES__</div>
 </section>
 <section>
 <h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
-<div class="panel">
-<div class="contrib"><div class="grid">__CONTRIB_GRID__</div></div>
-<div class="legend"><span data-zh="少" data-en="Less">少</span><i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span data-zh="多" data-en="More">多</span></div>
+<div class="panel snake-panel">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="/snake-dark.svg">
+<img class="snake" src="/snake.svg" alt="contribution snake" loading="lazy" decoding="async">
+</picture>
 </div>
 </section>
 <footer>© 2026 SpringIce · springice.cc</footer>
@@ -465,11 +473,11 @@ document.documentElement.lang=(l==='en')?'en':'zh-CN';
 document.querySelectorAll('[data-zh]').forEach(function(el){el.textContent=(l==='en')?el.dataset.en:el.dataset.zh;});
 document.title='SpringIce';
 langBtn.textContent=(l==='en')?'中文':'EN';
-try{localStorage.setItem('springice-lang',l);}catch(e){}
+document.title=(l==='en')?'SpringIce':'SpringIce';if(window.__langManual){try{localStorage.setItem('springice-lang',l);}catch(e){}}
 }
 var saved=null;try{saved=localStorage.getItem('springice-lang');}catch(e){}
 setLang(saved||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));
-langBtn.addEventListener('click',function(){setLang(document.documentElement.lang==='en'?'zh':'en');});
+langBtn.addEventListener('click',function(){window.__langManual=true;setLang(document.documentElement.lang==='en'?'zh':'en');});
 var themeBtn=document.getElementById('theme-toggle');
 var order=['auto','light','dark'];var icons={auto:'◐',light:'☀',dark:'☾'};
 function currentTheme(){var t=null;try{t=localStorage.getItem('springice-theme');}catch(e){}return (t==='light'||t==='dark')?t:'auto';}
@@ -513,6 +521,16 @@ new MutationObserver(function(){if(reduced)draw(0);}).observe(document.documentE
 """
 
 
+
+def sync_snake():
+    for name in ("github-contribution-grid-snake.svg","github-contribution-grid-snake-dark.svg"):
+        try:
+            req=urllib.request.Request(f"https://raw.githubusercontent.com/{USER}/{USER}/output/{name}",headers={"User-Agent":"spring-ice-sync"})
+            data=urllib.request.urlopen(req,timeout=30).read()
+            (INDEX.parent/name.replace("github-contribution-grid-","")).write_bytes(data)
+        except Exception as e:
+            print("snake fetch failed:",e)
+
 def sync_avatar():
     try:
         import io
@@ -539,7 +557,7 @@ def main():
         .replace("__TAGLINE__", html.escape(profile["tagline"]))
         .replace("__INTRO_ZH__", html.escape(profile["intro"], quote=True))
         .replace("__INTRO_EN__", html.escape(EN_INTRO, quote=True))
-        .replace("__STACK__", html.escape(profile["stack"]))
+        .replace("__STACK_BADGES__", stack_badges(profile["stack"]))
         .replace("__BIO__", html.escape(account.get("bio") or profile["tagline"]))
         .replace("__FOLLOWERS__", str(account.get("followers", 0)))
         .replace("__FOLLOWING__", str(account.get("following", 0)))
@@ -554,6 +572,7 @@ def main():
     INDEX.write_text(html_text, encoding="utf-8")
     print(f"wrote {INDEX} with {len(repos)} repos")
     sync_avatar()
+    sync_snake()
 
 
 if __name__ == "__main__":
