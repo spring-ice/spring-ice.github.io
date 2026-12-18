@@ -318,8 +318,9 @@ def fetch_repo_intro(name):
         if len(desc) > 64:
             parts = re.split(r"(?<=[。])", desc)
             desc = parts[0].strip()
-        if len(desc) > 72:
-            desc = desc[:72].rstrip("，、 ") + "…"
+        if len(desc) > 64:
+            cut = max(desc.rfind("，", 0, 64), desc.rfind("、", 0, 64), desc.rfind(". ", 0, 64))
+            desc = desc[:cut].rstrip("，、. ") if cut > 20 else desc[:64].rstrip() + "…"
         return desc.rstrip("。")
     return None
 
