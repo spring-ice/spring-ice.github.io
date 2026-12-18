@@ -607,6 +607,8 @@ def main():
         .replace("__SINCE_YEAR__", stats["since"])
         .replace("__CONTRIB_GRID__", stats["grid"])
     )
+    html_text = re.sub(r">\s+<", "><", html_text)
+    html_text = re.sub(r"\n\s*\n+", "\n", html_text)
     INDEX.write_text(html_text, encoding="utf-8")
     print(f"wrote {INDEX} with {len(repos)} repos")
     sync_avatar()
