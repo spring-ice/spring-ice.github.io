@@ -221,21 +221,92 @@ def featured_cards():
     return "\n".join(cards), len(entries)
 
 
+
+README_URL = f"https://raw.githubusercontent.com/{USER}/{USER}/main/README.md"
+DEFAULT_PROFILE = {
+    "tagline": "Building in Rust · Cloudflare · Open Source",
+    "intro": "写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。",
+    "stack": "Rust · Cloudflare · Linux · Docker · Git · Python",
+    "projects": [
+        ("springice-blog", "https://github.com/spring-ice/springice-blog",
+         "自研博客引擎与 console 后台，GitHub 托管，发布约 20 秒上线，国内秒开"),
+        ("cf2dns-actions", "https://github.com/spring-ice/cf2dns-actions",
+         "Cloudflare 优选 IP 自动测速，每 15 分钟同步到 DNSPod 移动/联通/电信三线解析"),
+        ("springice-images", "https://github.com/spring-ice/springice-images",
+         "独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开"),
+    ],
+}
+EN_INTRO = "I build small tools and host all my services on GitHub — zero servers, fast in China."
+EN_DESC = {
+    "springice-blog": "Self-built blog engine and console on GitHub, live in about 20 seconds, fast in China",
+    "cf2dns-actions": "Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes",
+    "springice-images": "Separate image repo with long cache and preferred-IP acceleration",
+}
+
+
+def fetch_profile():
+    """Canonical homepage content lives in the profile README (spring-ice/spring-ice).
+
+    GitHub profile and springice.cc are the same homepage; the two repos cannot
+    merge, so this script renders the website from that one README.
+    """
+    profile = {k: (list(v) if isinstance(v, list) else v) for k, v in DEFAULT_PROFILE.items()}
+    try:
+        req = urllib.request.Request(README_URL, headers={"User-Agent": "springice-sync"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            text = resp.read().decode("utf-8")
+    except Exception as exc:
+        print(f"profile README fetch failed, using defaults: {exc}")
+        return profile
+    lines = [ln.strip() for ln in text.splitlines()]
+    plain = [ln for ln in lines if ln and not ln.startswith(("#", "|", "<", "["))]
+    if plain:
+        profile["tagline"] = plain[0]
+    if len(plain) > 1:
+        profile["intro"] = plain[1]
+    stack_at = next((i for i, ln in enumerate(lines) if ln.startswith("## 技术栈")), None)
+    if stack_at is not None:
+        after = [ln for ln in lines[stack_at + 1:] if ln]
+        if after:
+            profile["stack"] = after[0]
+    projects = []
+    for ln in lines:
+        m = re.match(r"\|\s*\[([^\]]+)\]\((https?://[^)]+)\)\s*\|\s*([^|]+)\|", ln)
+        if m:
+            projects.append((m.group(1).strip(), m.group(2).strip(), m.group(3).strip()))
+    if projects:
+        profile["projects"] = projects
+    return profile
+
+
+def profile_cards(profile):
+    cards = []
+    for name, url, desc in profile["projects"]:
+        en = EN_DESC.get(name, desc)
+        cards.append(
+            f'<a class="card" href="{html.escape(url, quote=True)}">'
+            f"<h3>{html.escape(name)}</h3>"
+            f'<p data-zh="{html.escape(desc, quote=True)}" data-en="{html.escape(en, quote=True)}">{html.escape(desc)}</p>'
+            "</a>"
+        )
+    return "\n".join(cards)
+
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>SpringIce · 春天的冰</title>
-<meta name="description" content="SpringIce · 春天的冰 · Building in Rust · Cloudflare · Open Source">
+<title>SpringIce</title>
+<meta name="description" content="SpringIce · Building in Rust · Cloudflare · Open Source">
 <link rel="canonical" href="https://springice.cc/">
 <link rel="icon" href="/avatar.webp" type="image/webp">
 <link rel="preload" as="image" href="/avatar.webp" fetchpriority="high">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a12">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SpringIce · 春天的冰">
+<meta property="og:title" content="SpringIce">
 <meta property="og:description" content="Building in Rust · Cloudflare · Open Source">
 <meta property="og:url" content="https://springice.cc/">
 <meta property="og:image" content="https://springice.cc/avatar.webp">
@@ -289,6 +360,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .grid i.lvx{background:transparent}
 .legend{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:.82rem;margin-top:10px;justify-content:flex-end}
 .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.stack{color:var(--muted);margin:0}
 ul.repos{list-style:none;padding:0;margin:0}
 ul.repos li{padding:11px 2px;border-bottom:1px solid var(--soft)}
 ul.repos li:last-child{border-bottom:none}
@@ -324,8 +396,8 @@ nav .links{gap:14px}
 <header class="hero">
 <img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
 <h1>SpringIce</h1>
-<p class="tagline"><span data-zh="春天的冰" data-en="Ice in Spring">春天的冰</span> · Building in Rust · Cloudflare · Open Source</p>
-<p class="intro" data-zh="写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools and host all my services on GitHub — zero servers, fast in China.">写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。</p>
+<p class="tagline">__TAGLINE__</p>
+<p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
 <a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
@@ -338,11 +410,8 @@ __FEATURED_CARDS__
 </div>
 </section>
 <section>
-<h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
-<div class="panel">
-<div class="contrib"><div class="grid">__CONTRIB_GRID__</div></div>
-<div class="legend"><span data-zh="少" data-en="Less">少</span><i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span data-zh="多" data-en="More">多</span></div>
-</div>
+<h2 data-zh="技术栈" data-en="Stack">技术栈</h2>
+<p class="stack">__STACK__</p>
 </section>
 <footer>© 2026 SpringIce · springice.cc</footer>
 </div>
@@ -352,7 +421,7 @@ var langBtn=document.getElementById('lang-toggle');
 function setLang(l){
 document.documentElement.lang=(l==='en')?'en':'zh-CN';
 document.querySelectorAll('[data-zh]').forEach(function(el){el.textContent=(l==='en')?el.dataset.en:el.dataset.zh;});
-document.title=(l==='en')?'SpringIce · Ice in Spring':'SpringIce · 春天的冰';
+document.title='SpringIce';
 langBtn.textContent=(l==='en')?'中文':'EN';
 try{localStorage.setItem('springice-lang',l);}catch(e){}
 }
@@ -418,10 +487,13 @@ def sync_avatar():
 def main():
     repos = fetch_repos()
     stats = fetch_stats(repos)
-    cards_html, project_count = featured_cards()
+    profile = fetch_profile()
     html_text = (
-        TEMPLATE.replace("__FEATURED_CARDS__", cards_html)
-        .replace("__PROJECT_COUNT__", str(project_count))
+        TEMPLATE.replace("__FEATURED_CARDS__", profile_cards(profile))
+        .replace("__TAGLINE__", html.escape(profile["tagline"]))
+        .replace("__INTRO_ZH__", html.escape(profile["intro"], quote=True))
+        .replace("__INTRO_EN__", html.escape(EN_INTRO, quote=True))
+        .replace("__STACK__", html.escape(profile["stack"]))
         .replace("__REPO_ITEMS__", repo_items(repos))
         .replace("__ACTIVITY_ITEMS__", activity_items())
         .replace("__CONTRIB_TOTAL__", stats["contrib"])
