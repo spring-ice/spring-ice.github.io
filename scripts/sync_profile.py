@@ -287,42 +287,12 @@ def fetch_profile():
         if m:
             projects.append((re.sub(r"<[^>]+>", "", m.group(1)).strip(), m.group(2).strip(), m.group(3).strip()))
     if projects:
-        profile["projects"] = [
-            (name, url, fetch_repo_intro(name) or desc)
-            for name, url, desc in projects
-        ]
+        # Intros already fetched into the profile README by its own daily job;
+        # the website just renders the master, no second fetch here.
+        profile["projects"] = projects
     return profile
 
 
-def fetch_repo_intro(name):
-    """Project intro comes from the repo itself: first paragraph of its README."""
-    try:
-        req = urllib.request.Request(
-            f"https://raw.githubusercontent.com/{USER}/{name}/main/README.md",
-            headers={"User-Agent": "springice-sync"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            text = resp.read().decode("utf-8")
-    except Exception as exc:
-        print(f"repo intro fetch failed for {name}: {exc}")
-        return None
-    for ln in text.splitlines():
-        ln = ln.strip()
-        if not ln or ln.startswith(("#", "|", "<", "[", "!", "-", ">")):
-            continue
-        if "简体中文" in ln and "English" in ln:
-            continue
-        desc = re.sub(r"\*\*([^*]+)\*\*", r"\1", ln)
-        desc = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", desc)
-        desc = desc.replace("`", "").replace("自研", "").replace("与后台", "与 console 后台")
-        desc = re.split(r"[；;]", desc)[0].strip()
-        if len(desc) > 64:
-            parts = re.split(r"(?<=[。])", desc)
-            desc = parts[0].strip()
-        if len(desc) > 64:
-            cut = max(desc.rfind("：", 0, 64), desc.rfind("，", 0, 64), desc.rfind("、", 0, 64), desc.rfind(". ", 0, 64))
-            desc = desc[:cut].rstrip("，、. ") if cut > 20 else desc[:64].rstrip() + "…"
-        return desc.rstrip("。")
-    return None
 
 
 def profile_cards(profile):
