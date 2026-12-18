@@ -369,7 +369,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--soft)}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px var(--glow);text-decoration:none}
 .card h3{margin:0 0 6px;font-size:1.02rem}
 .card .meta{color:var(--accent);font-size:.85rem;margin-top:10px}.card p{margin:0;color:var(--muted);font-size:.93rem}
-.snake{width:100%;height:clamp(96px,24vw,180px);object-fit:cover;object-position:center;display:block}.snake-panel{padding:8px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
+.snake{width:100%;height:auto;display:block}.snake-panel{padding:10px 12px}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px)}
 .contrib{padding-bottom:4px}
 .grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;width:100%;margin:0 auto}
 .grid i{aspect-ratio:1;border-radius:2px;background:var(--c0)}
@@ -390,7 +390,7 @@ nav .links{gap:14px}
 .cta{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
 
 .card{padding:16px 18px}
-.snake{width:100%;height:clamp(96px,24vw,180px);object-fit:cover;object-position:center;display:block}.snake-panel{padding:8px}.panel{padding:12px 10px}
+.snake{width:100%;height:auto;display:block}.snake-panel{padding:10px 12px}.panel{padding:12px 10px}
 .stat b{font-size:1.3rem}
 }
 @media(min-width:641px) and (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
@@ -538,7 +538,8 @@ def sync_snake():
         try:
             req=urllib.request.Request(f"https://raw.githubusercontent.com/{USER}/{USER}/output/{name}",headers={"User-Agent":"spring-ice-sync"})
             data=urllib.request.urlopen(req,timeout=30).read()
-            (INDEX.parent/name.replace("github-contribution-grid-","")).write_bytes(data)
+            text=data.decode("utf-8").replace('viewBox="-16 -32 880 192" width="880" height="192"','viewBox="-8 -8 864 144" width="864" height="144"')
+            (INDEX.parent/name.replace("github-contribution-grid-","")).write_text(text,encoding="utf-8")
         except Exception as e:
             print("snake fetch failed:",e)
 
