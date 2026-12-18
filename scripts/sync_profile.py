@@ -447,7 +447,7 @@ nav .links{gap:14px}
 </nav>
 <header class="hero">
 <img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
-<h1>SpringIce</h1>
+<h1 data-zh="春天的冰" data-en="SpringIce">春天的冰</h1>
 <p class="tagline">__TAGLINE__</p>
 <p class="intro" data-zh="__INTRO_ZH__" data-en="__INTRO_EN__">__INTRO_ZH__</p>
 <div class="cta">

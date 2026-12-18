@@ -23,3 +23,9 @@ jobs:
           git add index.html avatar.webp snake.svg snake-dark.svg
           git diff --cached --quiet || git commit -m "chore: sync profile from spring-ice README"
           git push
+      - name: Warm cache
+        run: |
+          sleep 20
+          for url in https://springice.cc/ https://springice.cc/avatar.webp https://springice.cc/snake.svg; do
+            curl -s -o /dev/null -w "$url %{http_code} %{time_total}s\n" "$url" || true
+          done
