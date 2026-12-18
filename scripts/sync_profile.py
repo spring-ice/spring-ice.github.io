@@ -238,9 +238,9 @@ DEFAULT_PROFILE = {
 }
 EN_INTRO = "I build open-source tools and host everything on GitHub — zero servers, fast in China."
 EN_DESC = {
-    "springice-blog": "Blog engine and console on GitHub, live in about 20 seconds, fast in China",
-    "cf2dns-actions": "Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes",
-    "springice-images": "Separate image repo with long cache and preferred-IP acceleration",
+    "springice-blog": "Zero-server, zero-cost blog system, fast in China. Rust engine and console, hosted on GitHub",
+    "cf2dns-actions": "Auto-updates Cloudflare preferred IPs to DNSPod every 15 minutes, per carrier line",
+    "springice-images": "Image hosting repo for SpringIce Blog, organized by year/month, long-cache CDN",
 }
 
 
