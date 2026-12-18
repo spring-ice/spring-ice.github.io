@@ -317,8 +317,6 @@ nav .links{gap:14px}
 <nav>
 <span class="brand">SpringIce</span>
 <span class="links">
-<a href="https://blog.springice.cc" data-zh="博客" data-en="Blog">博客</a>
-<a href="https://github.com/spring-ice">GitHub</a>
 <button id="lang-toggle" type="button" aria-label="Switch language">EN</button>
 <button id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
 </span>
@@ -327,23 +325,10 @@ nav .links{gap:14px}
 <img class="avatar" src="/avatar.webp" width="112" height="112" alt="SpringIce" fetchpriority="high" decoding="async">
 <h1>SpringIce</h1>
 <p class="tagline"><span data-zh="春天的冰" data-en="Ice in Spring">春天的冰</span> · Building in Rust · Cloudflare · Open Source</p>
-<p class="intro" data-zh="写小工具的人。博客、图床、优选 IP 脚本全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools. Blog, image hosting and preferred-IP scripts all run on GitHub — zero servers, fast in China.">写小工具的人。博客、图床、优选 IP 脚本全托管在 GitHub，零服务器，国内秒开。</p>
+<p class="intro" data-zh="写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。" data-en="I build small tools and host all my services on GitHub — zero servers, fast in China.">写小工具的人。把自己的服务全托管在 GitHub，零服务器，国内秒开。</p>
 <div class="cta">
 <a class="btn primary" href="https://blog.springice.cc" data-zh="读博客" data-en="Read the blog">读博客</a>
 <a class="btn" href="https://github.com/spring-ice" data-zh="在 GitHub 关注" data-en="Follow on GitHub">在 GitHub 关注</a>
-</div>
-<div class="stats">
-<div class="stat"><b>__CONTRIB_TOTAL__</b><span data-zh="近一年贡献" data-en="Contributions (1y)">近一年贡献</span></div>
-<div class="stat"><b>__PROJECT_COUNT__</b><span data-zh="开源项目" data-en="Open-source projects">开源项目</span></div>
-<div class="stat"><b>__SINCE_YEAR__</b><span data-zh="加入 GitHub" data-en="On GitHub since">加入 GitHub</span></div>
-</div>
-<div class="badges" style="justify-content:center;margin-top:26px">
-<span class="badge"><i style="background:#dea584"></i>Rust</span>
-<span class="badge"><i style="background:#f38020"></i>Cloudflare</span>
-<span class="badge"><i style="background:#fcc624"></i>Linux</span>
-<span class="badge"><i style="background:#2496ed"></i>Docker</span>
-<span class="badge"><i style="background:#f05032"></i>Git</span>
-<span class="badge"><i style="background:#3572A5"></i>Python</span>
 </div>
 </header>
 <section>
@@ -359,13 +344,7 @@ __FEATURED_CARDS__
 <div class="legend"><span data-zh="少" data-en="Less">少</span><i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span data-zh="多" data-en="More">多</span></div>
 </div>
 </section>
-<section>
-<h2 data-zh="最近动态" data-en="Recent Activity">最近动态</h2>
-<ul class="repos">
-__ACTIVITY_ITEMS__
-</ul>
-</section>
-<footer>© 2026 <strong>SpringIce</strong> · <a href="https://blog.springice.cc" data-zh="博客" data-en="Blog">博客</a> · <a href="https://github.com/spring-ice">GitHub</a></footer>
+<footer>© 2026 SpringIce · springice.cc</footer>
 </div>
 <script>
 (function(){
