@@ -1,5 +1,7 @@
 name: Sync Profile
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:
@@ -34,6 +36,10 @@ jobs:
               --data '{"files":["https://springice.cc/","https://www.springice.cc/","https://springice.cc/avatar.webp","https://springice.cc/snake.svg","https://springice.cc/snake-dark.svg"]}'
             echo
           fi
-          for url in https://springice.cc/ https://springice.cc/avatar.webp https://springice.cc/snake.svg; do
-            curl -s -o /dev/null -w "$url %{http_code} %{time_total}s\n" "$url" || true
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          for round in 1 2 3; do
+            for url in https://springice.cc/ https://www.springice.cc/ https://springice.cc/avatar.webp https://springice.cc/snake.svg https://springice.cc/snake-dark.svg; do
+              curl -s -A "$UA" -o /dev/null -w "warm$round $url %{http_code} %{time_total}s\n" "$url" || true
+              sleep 1
+            done
           done
