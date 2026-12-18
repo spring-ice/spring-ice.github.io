@@ -2,9 +2,21 @@ name: Sync Profile
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "scripts/**"
+      - "avatar.webp"
+      - "snake.svg"
+      - "snake-dark.svg"
+      - "og.png"
+      - "robots.txt"
+      - "sitemap.xml"
   schedule:
     - cron: "0 19 * * *"
   workflow_dispatch:
+concurrency:
+  group: sync-profile
+  cancel-in-progress: true
 jobs:
   sync:
     runs-on: ubuntu-latest
