@@ -236,7 +236,7 @@ DEFAULT_PROFILE = {
          "独立图床仓库，长缓存 + 优选 IP 加速，博客图片国内秒开"),
     ],
 }
-EN_INTRO = "I build open-source tools: a self-built blog engine, image hosting and preferred-IP acceleration, all on GitHub — zero servers, fast in China."
+EN_INTRO = "I build open-source tools and host everything on GitHub — zero servers, fast in China."
 EN_DESC = {
     "springice-blog": "Self-built blog engine and console on GitHub, live in about 20 seconds, fast in China",
     "cf2dns-actions": "Auto-tests Cloudflare preferred IPs and syncs them to DNSPod carrier lines every 15 minutes",
