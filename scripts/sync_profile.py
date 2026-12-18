@@ -538,7 +538,7 @@ def sync_snake():
         try:
             req=urllib.request.Request(f"https://raw.githubusercontent.com/{USER}/{USER}/output/{name}",headers={"User-Agent":"spring-ice-sync"})
             data=urllib.request.urlopen(req,timeout=30).read()
-            text=data.decode("utf-8").replace('viewBox="-16 -32 880 192" width="880" height="192"','viewBox="-8 -8 864 144" width="864" height="144"')
+            text=data.decode("utf-8").replace('viewBox="-16 -32 880 192" width="880" height="192"','viewBox="408 -8 456 144" width="456" height="144"')
             (INDEX.parent/name.replace("github-contribution-grid-","")).write_text(text,encoding="utf-8")
         except Exception as e:
             print("snake fetch failed:",e)
