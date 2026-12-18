@@ -469,8 +469,8 @@ __FEATURED_CARDS__
 <h2 data-zh="贡献图 · 最近半年" data-en="Contributions · last 6 months">贡献图 · 最近半年</h2>
 <div class="panel snake-panel">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="/snake-dark.svg">
-<img class="snake" src="/snake.svg" alt="contribution snake" loading="lazy" decoding="async">
+<source media="(prefers-color-scheme: dark)" srcset="/snake-dark.svg?v=20261218b">
+<img class="snake" src="/snake.svg?v=20261218b" alt="contribution snake" loading="lazy" decoding="async">
 </picture>
 </div>
 </section>
